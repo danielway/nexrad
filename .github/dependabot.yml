@@ -10,6 +10,11 @@ updates:
     open-pull-requests-limit: 5
     labels:
       - "dependencies"
+    ignore:
+      # bincode 3.0.0 is a tombstone release (lib.rs is a bare compile_error!).
+      # It is a test-only dev-dependency, so stay on 1.x.
+      - dependency-name: "bincode"
+        update-types: ["version-update:semver-major"]
     # One weekly PR for all cargo bumps instead of one per crate. These are
     # almost always Cargo.lock-only, which ships to no one and needs no release.
     groups:

@@ -10,3 +10,13 @@ updates:
     open-pull-requests-limit: 5
     labels:
       - "dependencies"
+    # One weekly PR for all cargo bumps instead of one per crate. These are
+    # almost always Cargo.lock-only, which ships to no one and needs no release.
+    groups:
+      cargo:
+        patterns:
+          - "*"
+      cargo-security:
+        applies-to: security-updates
+        patterns:
+          - "*"
